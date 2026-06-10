@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample Web Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Sample Web Demo</h1>
+    <p>GitHub Copilot と GitHub Actions のデモ用アプリです。</p>
+
+    <form action="{{ url_for('add_todo') }}" method="post" class="form">
+      <input type="text" name="title" placeholder="やることを入力" required>
+      <button type="submit">追加</button>
+    </form>
+
+    <section>
+      <h2>TODO一覧</h2>
+      {% if todos %}
+        <ul>
+          {% for todo in todos %}
+            <li>{{ todo }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>まだありません。</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
